@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Graft</title>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    input, button {
+      margin: 5px;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>World Wide Wine Production</h2>
+
+<!-- Grafik Alanı -->
+<div id="myPlot" style="width:100%;max-width:700px"></div>
+
+<!-- Veri Giriş Formu -->
+<h3>Yeni Ülke ve Üretim Miktarı Ekle</h3>
+<input type="text" id="countryInput" placeholder="Ülke Adı">
+<input type="number" id="productionInput" placeholder="Üretim Miktarı">
+<button onclick="addData()">Ekle</button>
+
+<script>
+  // Başlangıç verileri
+  let xArray = ["Italy", "France", "Spain", "USA", "Argentina"];
+  let yArray = [55, 49, 44, 24, 15];
+
+  // Grafik verisi ve yerleşim ayarları
+  const layout = { title: "World Wide Wine Production" };
+
+  function drawChart() {
+    const data = [{
+      x: xArray,
+      y: yArray,
+      type: "bar",
+      orientation: "v",
+      marker: { color: "rgba(0,0,255,0.6)" }
+    }];
+    Plotly.newPlot("myPlot", data, layout);
+  }
+
+  drawChart(); // Sayfa yüklendiğinde çiz
+
+  // Yeni veri ekleme fonksiyonu
+  function addData() {
+    const country = document.getElementById("countryInput").value;
+    const production = parseFloat(document.getElementById("productionInput").value);
+
+    if (country && !isNaN(production)) {
+      xArray.push(country);
+      yArray.push(production);
+      drawChart();
+
+      // Girişleri temizle
+      document.getElementById("countryInput").value = "";
+      document.getElementById("productionInput").value = "";
+    } else {
+      alert("Lütfen geçerli bir ülke adı ve üretim miktarı girin.");
+    }
+  }
+</script>
+
+</body>
+</html>
